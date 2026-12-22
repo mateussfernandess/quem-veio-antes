@@ -34,10 +34,10 @@ const HISTORIAS = [
     titulo: "Seis irmãos casados com seis primos", capa: "--g1", nivel: "prov", p: "rosaria", q: "q-livro",
     texto: [
       "Izabel casou com Alexandre Bonfim. Josefa, irmã dela, casou com Joaquim Bezerra. Seis filhos de um casal casaram com seis filhos do outro.",
-      "Sebastião e Rosária, os pais da sua avó Onedia, devem ser um desses seis casais. A história abre o livro Bonfim e Bezerra – No início uma só família, de 2010."
+      "Sebastião e Rosária, os pais da sua avó Onedia, devem ser um desses seis casais. Em 1890 eles batizaram um filho, e os padrinhos foram o pai dele e a mãe dela. A história abre o livro Bonfim e Bezerra – No início uma só família, de 2010."
     ],
-    confia: "O livro conta, e um casamento de 1889 ajuda a provar: um filho de Josefa e uma filha de Izabel precisaram de licença da igreja por serem primos-irmãos. Falta achar o casamento de Sebastião e Rosária.",
-    fontes: [["Trecho do livro", "https://coisasquegosto.wordpress.com/2011/04/11/uma-patria-chamada-bezerra-bonfim/"], ["Casamento de 1889", FS3 + "33S7-9P9W-GS3" + FT]],
+    confia: "O livro conta, e um casamento de 1889 ajuda a provar: um filho de Josefa e uma filha de Izabel precisaram de licença da igreja por serem primos-irmãos. O casamento de Sebastião e Rosária ainda não apareceu.",
+    fontes: [["Trecho do livro", "https://coisasquegosto.wordpress.com/2011/04/11/uma-patria-chamada-bezerra-bonfim/"], ["Casamento de 1889", FS3 + "33S7-9P9W-GS3" + FT], ["Batismo de 1890", FS3 + "33SQ-GP9P-9SJC" + FT]],
     desenho: `<g fill="none" stroke="currentColor" stroke-width="6">${[46, 114, 182].map(x => [33, 80].map(y => `<circle cx="${x}" cy="${y}" r="14"/><circle cx="${x + 17}" cy="${y}" r="14"/>`).join("")).join("")}</g>`
   },
   {

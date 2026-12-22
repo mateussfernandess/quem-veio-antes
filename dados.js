@@ -82,10 +82,11 @@ const PESSOAS = {
     nome: "Sebastião Moreira do Bonfim", curto: "Sebastião Bonfim", datas: "1864 a 1939", s: "m", pai: "alexandre", mae: "izabel",
     fatos: [
       ["Nasceu em 4/6/1864 e foi batizado em Crateús em 4/9/1864.", "img", FS3 + "33S7-9P9P-9353" + FT],
+      ["Em 1890 batizou o filho Manoel. Os padrinhos foram o Alexandre, pai dele, e a Josefa, mãe da Rosária.", "img", FS3 + "33SQ-GP9P-9SJC" + FT],
       ["Morreu em Crateús, em 21/5/1939, com 75 anos.", "idx", FS1 + "6YG2-K1Q4"],
       ["Fundou a fazenda Mondubim, perto de Crateús, depois tocada pelo filho conhecido como Têtêro.", "pub", "http://juniorbonfim.blogspot.com/2012/11/comentarios-sobre-missanta.html"]
     ],
-    falta: "Não achamos o casamento dele com Rosária."
+    falta: "Procuramos o casamento dele com Rosária no livro de Crateús e não achamos."
   },
   rosaria: {
     nome: "Rosária Fernandes Bezerra", curto: "Rosária Bezerra", datas: "cerca de 1872 a 1941", s: "f", pai: "joaquimbezerra", mae: "josefacarmo",
@@ -93,7 +94,7 @@ const PESSOAS = {
       ["Morreu em Crateús, em 11/6/1941, com 69 anos.", "idx", FS1 + "652Y-WX3F"],
       ["Os registros de nascimento dos filhos nomeiam os pais dela.", "idx", FS1 + "6V4G-1Q9K"]
     ],
-    falta: "Ela e Sebastião podem ter sido primos-irmãos. Alguém da família falava disso?"
+    falta: "Ela e Sebastião deviam ser primos-irmãos: um irmão dela e uma irmã dele precisaram de licença por isso, em 1889. Alguém da família falava disso?"
   },
   manoel: {
     nome: "Manoel Baptista Vieira", curto: "Manoel Vieira", datas: "nascido em 1864", s: "m", pai: "joaobaptista", mae: "josefasenna",
@@ -129,15 +130,15 @@ const PESSOAS = {
       ["Comprou as terras do Riacho do Mato com um cunhado e um concunhado.", "pub", "https://boquady.blogspot.com/2009/11/o-avo-clementino-de-boquady.html"],
       ["Nasceu em São Benedito em 1853 e morreu em Crateús em 1932.", "arv"]
     ],
-    falta: "Não achamos o casamento nem a morte dele. O casamento diria de onde a família veio."
+    falta: "O casamento dele diria de onde a família veio. Procuramos no livro de Crateús e não achamos. Pode ter sido em São Benedito."
   },
   annaizabel: {
-    nome: "Anna Izabel Moreira do Bonfim", curto: "Anna Izabel", datas: "cerca de 1863 a 1949", s: "f", pai: "alexandre", mae: "izabel",
+    nome: "Anna Izabel Moreira do Bonfim", curto: "Anna Izabel", datas: "cerca de 1862 a 1949", s: "f", pai: "alexandre", mae: "izabel",
     fatos: [
-      ["Morreu em Crateús, em 11/3/1949, com 86 anos. O registro nomeia os pais.", "idx", FS1 + "6YG8-G77N"],
+      ["Foi sepultada em Crateús em 11/3/1949, com 86 anos. Era viúva e deixou nove filhos.", "img", FS3 + "33S7-9P9H-9NFP" + FT],
       ["Era irmã do Sebastião, pai da Onedia. Por isso os seus avós eram parentes.", "idx", FS1 + "6V4G-1Q9K"]
     ],
-    falta: "Quem nasceu antes de 1949 pode ter conhecido a Anna Izabel."
+    falta: "Falta o batismo. A árvore diz que nasceu em 29/9/1863, mas o Sebastião nasceu só oito meses depois. Quem nasceu antes de 1949 pode ter conhecido a Anna Izabel."
   },
   raimundocosta: {
     nome: "Raimundo Rodrigues da Costa", curto: "Raimundo da Costa", s: "m", pai: "joaquimcosta", mae: "clemencia",
@@ -150,20 +151,23 @@ const PESSOAS = {
     falta: "Falta ver a imagem que confirma que Maria Rodrigues era filha dela."
   },
   alexandre: {
-    nome: "Alexandre Ferreira do Bonfim", curto: "Alexandre Bonfim", datas: "cerca de 1830 a 1894", s: "m", pai: "filippe", mae: "florencia",
+    nome: "Alexandre Ferreira do Bonfim", curto: "Alexandre Bonfim", datas: "cerca de 1821 a 1894", s: "m", pai: "filippe", mae: "florencia",
     fatos: [
       ["Ele aparece duas vezes na sua árvore: era pai do Sebastião e da Anna Izabel.", "idx", FS1 + "6YG8-G77N"],
-      ["Morreu em 18/10/1894, quando era procurador da Câmara de Crateús.", "pub", "https://archive.org/details/geneagrafia-e-historia-de-cratheus-ismar-de-melo-torres-1996"],
-      ["Teve dois casamentos. É o ponto de partida do livro Bonfim e Bezerra, de 2010.", "pub", "http://juniorbonfim.blogspot.com/2010/12/ainda-sobre-o-livro-de-maria-olivia.html"],
       ["Em 1848, ainda solteiro, já assinava Bomfim, como testemunha de um casamento em Crateús.", "img", FS3 + "33S7-9P9W-C6Z" + FT],
+      ["Viúvo da Izabel, casou de novo em 25/4/1876, com Rosa Maria da Conceição. O termo diz que ele era natural de Crateús.", "img", FS3 + "33S7-9P9W-GCV" + FT],
+      ["Morreu em Crateús, em outubro de 1894, com 73 anos.", "img", FS3 + "33SQ-GP9C-SNJ" + FT],
+      ["Era procurador da Câmara de Crateús quando morreu.", "pub", "https://archive.org/details/geneagrafia-e-historia-de-cratheus-ismar-de-melo-torres-1996"],
+      ["É o ponto de partida do livro Bonfim e Bezerra, de 2010.", "pub", "http://juniorbonfim.blogspot.com/2010/12/ainda-sobre-o-livro-de-maria-olivia.html"],
       ["Conta-se que nasceu Ferreira Santiago e que uma tia trocou o nome para Bonfim, por devoção.", "pub", "http://juniorbonfim.blogspot.com/2017/07/feliz-aniversario-crateus.html"]
     ],
     falta: "Falta um documento com os pais dele e com o nome antigo, Ferreira Santiago."
   },
   izabel: {
-    nome: "Izabel Fernandes Moreira", curto: "Izabel Moreira", datas: "falecida antes de 1888", s: "f", pai: "josefernandes", mae: "mariamagdalena",
+    nome: "Izabel Fernandes Moreira", curto: "Izabel Moreira", datas: "cerca de 1834 a 1875", s: "f", pai: "josefernandes", mae: "mariamagdalena",
     fatos: [
-      ["Primeira mulher conhecida do Alexandre. Já tinha morrido em agosto de 1888, quando a filha Francisca casou.", "img", FS3 + "33SQ-GP9W-P6M" + FT]
+      ["Morreu em Crateús, em 24/4/1875, com 41 anos. O filho Sebastião tinha dez.", "img", FS3 + "33SQ-GP9C-3QP" + FT],
+      ["Primeira mulher conhecida do Alexandre. Um ano depois ele casou de novo.", "img", FS3 + "33S7-9P9W-GCV" + FT]
     ],
     falta: "Falta o documento que diz quem eram os pais dela."
   },
@@ -171,6 +175,7 @@ const PESSOAS = {
     nome: "Joaquim Alves Bezerra", curto: "Joaquim Bezerra", s: "m",
     fatos: [
       ["Aparece como avô nos registros dos filhos de Sebastião e Rosária.", "idx", FS1 + "6V4K-HXCX"],
+      ["Já tinha morrido em junho de 1889, quando o filho Pedro casou com uma filha do Alexandre.", "img", FS3 + "33S7-9P9W-GS3" + FT],
       ["O livro da família conta que seis filhos dele casaram com seis filhos do Alexandre.", "pub", "https://coisasquegosto.wordpress.com/2011/04/11/uma-patria-chamada-bezerra-bonfim/"]
     ],
     falta: "Os pais dele devem estar no livro Bonfim e Bezerra."
@@ -180,7 +185,8 @@ const PESSOAS = {
     fatos: [
       ["Aparece como avó nos registros dos filhos de Sebastião e Rosária.", "idx", FS1 + "6V4K-HXCX"],
       ["O livro da família diz que ela era irmã da Izabel, mulher do Alexandre.", "pub", "https://coisasquegosto.wordpress.com/2011/04/11/uma-patria-chamada-bezerra-bonfim/"],
-      ["Em 1889, um filho dela e uma filha da Izabel casaram com licença da igreja, por serem primos-irmãos.", "img", FS3 + "33S7-9P9W-GS3" + FT]
+      ["Em 1889, um filho dela e uma filha da Izabel casaram com licença da igreja, por serem primos-irmãos.", "img", FS3 + "33S7-9P9W-GS3" + FT],
+      ["Em 1890 foi madrinha do Manoel, filho de Sebastião e Rosária.", "img", FS3 + "33SQ-GP9P-9SJC" + FT]
     ],
     falta: "Se era mesmo irmã da Izabel, os pais das duas são os mesmos. Falta o documento."
   },
@@ -230,8 +236,11 @@ const PESSOAS = {
   },
   felippa: {
     nome: "Felippa Neves do Espírito Santo", curto: "Felippa", s: "f",
-    fatos: [["O casamento da filha, em 1882, a nomeia como mãe.", "img", FS3 + "33SQ-GP9W-PG4" + FT]],
-    falta: "Não sabemos quem eram os pais dela."
+    fatos: [
+      ["O casamento da filha, em 1882, a nomeia como mãe.", "img", FS3 + "33SQ-GP9W-PG4" + FT],
+      ["Deve ser a Felippa que morreu em 13/1/1894, com 67 anos, na Ipueira Cercada. Era viúva de outro marido.", "img", FS3 + "33S7-9P9C-SD7" + FT]
+    ],
+    falta: "Falta provar que ela casou de novo depois da morte do Galdino. Não sabemos quem eram os pais dela."
   },
   filippe: {
     nome: "Filippe Ferreira Santiago", curto: "Filippe Santiago", s: "m",
@@ -330,7 +339,7 @@ const LIGACOES = {
   antonio1883: { n: "doc", doc: "Batismo do Antônio, Crateús, 25/3/1883", url: FS3 + "33S7-9P9P-992F" + FT, diz: "Diz que é filho legítimo de Antonio Rodrigues da Silva e Anna Isabel Moreira do Bomfim. O óbito dele, de 1963, repete os pais." },
   mariarodrigues: { n: "prov", doc: "Nascimento de um filho dela, Crateús, 1915", url: FS1 + "6V4N-CK45", diz: "Cita juntos ela, o marido, os sogros e o casal Raymundo Rodrigues da Costa e Maria da Assumpção.", ressalva: "O índice embaralha quem é avô de quem. Falta ver a imagem. O casamento dela, de 1908, não nomeia os pais." },
   sebastiao:   { n: "doc", doc: "Batismo do Sebastião, Crateús, 4/9/1864", url: FS3 + "33S7-9P9P-9353" + FT, diz: "Diz que é filho legítimo de Alexandre Ferreira do Bomfim e Isabel Fernandes Moreira. O óbito dele, de 1939, também dá Alexandre como pai." },
-  rosaria:     { n: "idx", doc: "Registro de um filho dela, nascido em 14/9/1902", url: FS1 + "6V4K-HXCX", diz: "Mostra Josepha Maria do Carmo como avó da criança e Joaquim Alves Bezerra como marido dela. O óbito da Rosária, de 1941, dá pai Joaquim e mãe Josefa.", ressalva: "No óbito os sobrenomes dos pais aparecem diferentes." },
+  rosaria:     { n: "idx", doc: "Registro de um filho dela, nascido em 14/9/1902", url: FS1 + "6V4K-HXCX", diz: "Mostra Josepha Maria do Carmo como avó da criança e Joaquim Alves Bezerra como marido dela. O óbito da Rosária, de 1941, dá pai Joaquim e mãe Josefa. Em 1890, Josefa foi madrinha de um filho dela.", ressalva: "No óbito os sobrenomes dos pais aparecem diferentes." },
   manoel:      { n: "doc", doc: "Batismo do Manoel, Ipueiras, outubro de 1864", url: FS3 + "33S7-9P3Q-JG5" + FT, diz: "Diz que é filho legítimo de João Baptista Vieira e Josefa de Senna Vieira." },
   antoniovelho:{ n: "idx", doc: "Três nascimentos registrados em Crateús em 1917", url: FS1 + "6V4J-TQNS", diz: "Dão os mesmos quatro avós: Vicente José e Delfina, Alexandre e Izabel. Como Alexandre e Izabel são os pais da mulher dele, o outro casal são os pais do Antônio.", ressalva: "O índice deforma os nomes. Falta ver a imagem num Centro FamilySearch." },
   annaizabel:  { n: "idx", doc: "Óbito da Anna Izabel, Crateús, 1949", url: FS1 + "6YG8-G77N", diz: "Diz que era filha de Alexandre Ferreira do Bomfim e Izabel Fernandes Moreira." },
