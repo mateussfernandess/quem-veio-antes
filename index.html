@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Quem veio antes de você</title>
+<meta name="description" content="Árvore genealógica em 3D, no estilo da xilogravura de cordel. Dá para girar, aproximar e tocar em cada antepassado para ver o que se sabe, o nível de confiança de cada ligação e o documento que a comprova. Traz também histórias da família, com a fonte de cada uma. Quem visita responde perguntas e deixa lembranças, correções e pistas para a pesquisa da família.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Source+Sans+3:wght@400;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <h1>Quem veio antes de você</h1>
+  <p>Hideraldo, você está na raiz desta árvore. Acima de você estão os seus pais, os seus avós e mais cinco gerações, quase todas do sertão de Crateús.</p>
+</header>
+
+<div class="palco">
+  <section id="cena" aria-label="Árvore em 3D">
+    <canvas id="tela" aria-hidden="true"></canvas>
+    <div id="nomes"></div>
+    <div class="botoes">
+      <button id="mais" type="button" aria-label="Aproximar">+</button>
+      <button id="menos" type="button" aria-label="Afastar">−</button>
+      <button id="tudo" type="button">Ver tudo</button>
+    </div>
+    <p id="dica">Arraste para girar. Toque num nome para abrir.</p>
+    <p id="aviso3d" hidden>Este navegador não mostra a árvore em 3D. A lista mais abaixo tem as mesmas pessoas.</p>
+  </section>
+  <aside id="painel" aria-label="Pessoa aberta"></aside>
+</div>
+
+<section id="historias">
+  <h2>Histórias da família</h2>
+  <p>Vieram de um livro, de páginas de parentes e de papéis antigos. Cada uma diz de onde veio e o quanto dá para confiar.</p>
+  <div id="folhetos"></div>
+</section>
+
+<section id="confianca">
+  <h2>O quanto está provado</h2>
+  <p id="resumo"></p>
+  <div id="barras"></div>
+</section>
+
+<section id="perguntas">
+  <h2>As perguntas que mais ajudam</h2>
+  <p>Responda as que quiser, na ordem que quiser. Um “acho que” também serve.</p>
+  <ol id="lista-perguntas"></ol>
+</section>
+
+<section id="pessoas">
+  <h2>Todas as pessoas</h2>
+  <div class="filtro"><label for="busca">Procurar por nome</label><input id="busca" type="search" autocomplete="off"><label for="nivel">Confiança</label><select id="nivel"></select></div>
+  <div id="lista-pessoas"></div>
+</section>
+
+<section id="respostas">
+  <h2>O que você já contou</h2>
+  <p id="situacao"></p>
+  <button id="copiar" type="button">Copiar respostas</button>
+  <textarea id="copia" readonly hidden aria-label="Texto das respostas para copiar"></textarea>
+  <div id="lista-respostas"></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="dados.js"></script>
+<script src="historias.js"></script>
+<script src="arvore3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
