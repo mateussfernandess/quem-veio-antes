@@ -163,8 +163,8 @@ function iniciar(perfil) {
 
   // ---------- envio para o banco
   async function chamar(corpo) {
-    const c = new AbortController(), t = setTimeout(() => c.abort(), 25000);
-    try { const r = await fetch(BANCO, { method: "POST", body: JSON.stringify(corpo), signal: c.signal }); return await r.json(); } finally { clearTimeout(t); }
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 40000); // keepalive: o envio segue mesmo se a pessoa fechar a página
+    try { const r = await fetch(BANCO, { method: "POST", body: JSON.stringify(corpo), signal: c.signal, keepalive: true }); return await r.json(); } finally { clearTimeout(t); }
   }
   // um envio por vez; quem chama no meio espera e manda o que sobrou
   const subir = () => subindo = (subindo || Promise.resolve()).then(enviarTudo);
@@ -172,10 +172,13 @@ function iniciar(perfil) {
     if (!BANCO) return;
     const eu = nomesDoPerfil(perfil); let falhou = false;
     try {
-      if (!perfil.registrado) { const r = await chamar({ acao: "pessoa", ...eu }); if (r.ok) { perfil.registrado = true; gravar("arvore-perfis", ler("arvore-perfis", []).map(p => p.de === perfil.de ? { ...p, registrado: true } : p)); } }
       for (const r of todas.filter(k => !k.enviada)) { // também as de quem usou este aparelho antes
         const v = await chamar({ acao: "resposta", ...r.quem, id: r.id, pessoa: r.pessoa, pessoaNome: r.pessoaNome, pergunta: r.perguntaTexto, tipo: nomeDe(TIPOS, r.tipo), certeza: nomeDe(CERTEZAS, r.certeza), texto: r.texto });
         if (v.ok) { r.enviada = true; gravar("arvore-respostas", todas); } else falhou = true;
+      }
+      if (!perfil.registrado) { // depois das respostas, que são o que não pode se perder
+        const r = await chamar({ acao: "pessoa", ...eu });
+        if (r.ok) { perfil.registrado = true; gravar("arvore-perfis", ler("arvore-perfis", []).map(p => p.de === perfil.de ? { ...p, registrado: true } : p)); } else setTimeout(subir, 20000);
       }
       for (const a of [...apagar]) { const v = await chamar({ acao: "apagar", ...a }); if (v.ok || v.motivo === "dono") { apagar = apagar.filter(k => k !== a); gravar("arvore-apagar", apagar); } }
     } catch { falhou = true; }
@@ -183,7 +186,7 @@ function iniciar(perfil) {
   }
   addEventListener("online", subir);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && estado === "espera") subir(); });
-  setInterval(() => { if (estado === "espera" && document.visibilityState === "visible") subir(); }, 60000);
+  setInterval(() => { if (estado === "espera" && document.visibilityState === "visible") subir(); }, 20000);
 
   // ---------- quanto está provado
   {
