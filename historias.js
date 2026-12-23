@@ -1,8 +1,8 @@
 // Histórias da família. Cada uma diz de onde vem e o quanto dá para confiar.
-// nivel = chave de NIVEIS; p = pessoa que abre na árvore; q = pergunta ligada à história.
+// nivel = chave de NIVEIS ou CRONICA (texto de cronista, com enfeite literário); p = pessoa que abre na árvore; q = pergunta ligada à história.
 // {da onedia: Onedia} vira "da sua avó Onedia" quando ela é antepassada de quem lê, e "da Onedia" quando não é.
 // {o antoniovelho| o desta árvore} usa o texto depois da barra quando não é.
-const CONTADO = "fam";
+const CONTADO = "fam", CRONICA = { nome: "Contado em crônica", forca: 2 };
 
 const HISTORIAS = [
   {
@@ -31,6 +31,44 @@ const HISTORIAS = [
       <path d="M60 32q5-8 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0M60 48q5-8 10 0t10 0 10 0 10 0 10 0 10 0 10 0M60 64q5-8 10 0t10 0 10 0 10 0 10 0M60 80q5-8 10 0t10 0 10 0" fill="none" stroke="var(--capa)" stroke-width="3.5"/></g>
       <path d="M212 6C176 10 142 40 130 80l-8 17 12-10c38-4 72-34 78-81Z" fill="currentColor" stroke="var(--capa)" stroke-width="4"/>
       <path d="M200 18C172 36 150 58 132 86" fill="none" stroke="var(--capa)" stroke-width="3.5"/>`
+  },
+  {
+    titulo: "O café do espião", capa: "--g1", nivel: CRONICA, p: "annaizabel", q: "q-isabel",
+    texto: [
+      "Em janeiro de 1926, Crateús esperava o ataque da Coluna Prestes. Um mendigo manco pediu esmola no casarão da Rua João Tomé, 290. Dona Isabel Bonfim Leitão serviu água, café e bolo, e estranhou os bons modos dele.",
+      "Era o capitão Pretinho, espião dos revoltosos. O tiroteio começou às três da madrugada."
+    ],
+    confia: "O professor Raimundo Cândido contou isso numa crônica. A Isabel pode ser a Anna Izabel desta árvore, que tinha uns 64 anos, mas é só um palpite: havia outras Isabéis entre os Bonfim.",
+    fontes: [["O Trem do medo", "https://academiadeletrasdecrateus.blogspot.com/2013/06/o-trem-do-medo.html"], ["O Casarão do Crime", "https://academiadeletrasdecrateus.blogspot.com/2013/06/o-casarao-do-crime.html"]],
+    desenho: `<path d="M66 46h92v30a28 28 0 0 1-28 28H94a28 28 0 0 1-28-28Z" fill="currentColor"/>
+      <path d="M158 54h10a14 14 0 0 1 0 28h-12" fill="none" stroke="currentColor" stroke-width="8"/><path d="M48 109h128" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <path d="M92 38q-8-9 0-17t0-16M112 38q-8-9 0-17t0-16M132 38q-8-9 0-17t0-16" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M78 70q17-15 34 0-17 15-34 0ZM114 70q17-15 34 0-17 15-34 0Z" fill="var(--capa)"/><circle cx="95" cy="70" r="5" fill="currentColor"/><circle cx="131" cy="70" r="5" fill="currentColor"/>`
+  },
+  {
+    titulo: "A bezerra que era onça", capa: "--g2", nivel: CRONICA, p: "antoniovelho", q: "q-vaqueiros",
+    texto: [
+      "Perto do Riacho do Mato, um boi de engenho ficou bravo e ninguém pegava. Zequinha Leitão tentou no Anu, o cavalo do irmão Manelzim, e voltou sem nada. No outro dia, a mata veio abaixo. Acharam o boi amarrado e o Zequinha sentado no chão, sem fôlego.",
+      "Já o Antônio Leitão tinha fama de mentir com arte. Um dia avisou ao pai, Manoel, que deixara uma bezerra amarrada na serra. Foram buscar, e era uma onça."
+    ],
+    confia: "Um seleiro do Curral Velho contou ao professor Raimundo Cândido. Quem comprou terras no Riacho do Mato foi {o antoniovelho: Antônio| o Antônio mais velho desta árvore}. Ainda não sabemos de quem esses outros Leitão eram filhos.",
+    fontes: [["Crônica sobre o seleiro Antônio Vieira", "https://raimundocandidoescritor.blogspot.com/2018/03/antonio-vieira-da-vitoria-um-seleiro.html"]],
+    desenho: `<path d="M84 34C54 34 40 22 38 4c12 12 26 14 50 14h64c24 0 38-2 50-14-2 18-16 30-46 30Z" fill="currentColor"/>
+      <path d="M88 28h64l-8 50-12 28h-24L96 78Z" fill="currentColor"/><path d="M88 40 62 50l26 8ZM152 40l26 10-26 8Z" fill="currentColor"/>
+      <circle cx="105" cy="54" r="5" fill="var(--capa)"/><circle cx="135" cy="54" r="5" fill="var(--capa)"/><path d="M111 94h5M124 94h5" stroke="var(--capa)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M96 78h48" stroke="var(--capa)" stroke-width="5"/><path d="M144 78c30 0 26 28 52 22s18-30 34-24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>`
+  },
+  {
+    titulo: "A casa grande do Curral Velho", capa: "--g3", nivel: CRONICA, p: "onedia", q: "q-casagrande",
+    texto: [
+      "A casa grande dos Bonfim ficava na beira do Riacho Serrote. Era de taipa, com o madeirame amarrado em couro cru. A sala dava para o nascente e para uma várzea de oiticicas.",
+      "Ali, Joaquim Ferreira Bonfim chamou uma moça da família, Rosa Ferreira de Morais, para dar aula às crianças. Naquele tempo os fazendeiros contratavam professora por quatro meses."
+    ],
+    confia: "Contam isso o professor Raimundo Cândido e uma neta do Joaquim. A árvore diz que a Onedia nasceu no Curral Velho. Falta saber o parentesco dela com o Joaquim.",
+    fontes: [["Samuel, um Bonfim astuto", "https://academiadeletrasdecrateus.blogspot.com/2013/10/samuel-um-bonfim-astuto.html"], ["O centenário de Rosa Morais", "https://academiadeletrasdecrateus.blogspot.com/2013/10/o-centenario-de-rosa-morais.html"]],
+    desenho: `<circle cx="198" cy="26" r="15" fill="currentColor"/><path d="M198 1v5M198 46v6M173 26h-6M223 26h6M180 8l-4-4M216 8l4-4M216 44l4 4" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <path d="M24 56 58 20h84l34 36Z" fill="currentColor"/><path d="M36 60h128v44H36Z" fill="currentColor"/><path d="M50 68h20v18H50ZM130 68h20v18h-20ZM88 68h24v36H88Z" fill="var(--capa)"/>
+      <path d="M28 56v48M172 56v48" stroke="currentColor" stroke-width="6"/><path d="M14 107h212" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M46 46l18-19M72 46l12-19M100 46V27M128 46l-12-19M154 46l-18-19" stroke="var(--capa)" stroke-width="3"/>`
   },
   {
     titulo: "Seis irmãos casados com seis primos", capa: "--g1", nivel: "prov", p: "rosaria", q: "q-livro",
@@ -85,5 +123,8 @@ const HISTORIAS = [
 PERGUNTAS.push(
   { id: "q-jornal", p: "alexandre", soHistoria: true, q: "Alguém guarda um exemplar do jornal Rio Poti ou conheceu o Lucas Boquady?" },
   { id: "q-nome", p: "alexandre", soHistoria: true, q: "O que se contava na família sobre o nome Bonfim?" },
-  { id: "q-missanta", p: "sebastiao", soHistoria: true, q: "Você conheceu a Missanta, o Têtêro ou a fazenda Mondubim?" }
+  { id: "q-missanta", p: "sebastiao", soHistoria: true, q: "Você conheceu a Missanta, o Têtêro ou a fazenda Mondubim?" },
+  { id: "q-isabel", p: "annaizabel", soHistoria: true, q: "Quem era a Dona Isabel Bonfim Leitão, da Rua João Tomé? Filha ou esposa de quem?" },
+  { id: "q-vaqueiros", p: "antoniovelho", soHistoria: true, q: "De quem eram filhos o Manelzim, o Zequinha e o Antônio Leitão, vaqueiros?" },
+  { id: "q-casagrande", p: "onedia", soHistoria: true, q: "Você conheceu a casa grande do Curral Velho? Alguém tem foto?" }
 );

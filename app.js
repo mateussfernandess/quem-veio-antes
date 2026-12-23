@@ -210,7 +210,7 @@ function iniciar(perfil) {
       el("div", { className: "acoes" }, el("button", { type: "button", className: "responder", textContent: "Responder", onclick: () => abrir(q.p, { q: q.id, foco: true }) }),
         naArvore(h.p) && el("button", { type: "button", className: "leve", textContent: `Ver ${PESSOAS[h.p].curto} na árvore`, onclick: () => { abrir(h.p); $("cena").scrollIntoView({ behavior: "smooth", block: "start" }); } })));
     pergunta.dataset.q = q.id;
-    const f = el("article", { className: "folheto" }, capa, el("div", { className: "miolo" }, el("h3", { textContent: h.titulo }), ...h.texto.map(t => el("p", { textContent: fala(t) })), el("div", { className: "selo" }, medida(h.nivel), el("p", { className: "visto", textContent: h.confia }), fontes), pergunta));
+    const f = el("article", { className: "folheto" }, capa, el("div", { className: "miolo" }, el("h3", { textContent: h.titulo }), ...h.texto.map(t => el("p", { textContent: fala(t) })), el("div", { className: "selo" }, medida(h.nivel), el("p", { className: "visto", textContent: fala(h.confia) }), fontes), pergunta));
     f.style.setProperty("--capa", `var(${h.capa})`); return f;
   }));
 
