@@ -1,12 +1,14 @@
 // Histórias da família. Cada uma diz de onde vem e o quanto dá para confiar.
-// nivel = chave de NIVEIS ou um nível próprio; p = pessoa que abre na árvore; q = pergunta ligada à história.
-const CONTADO = { nome: "Contado pela família", forca: 2 };
+// nivel = chave de NIVEIS; p = pessoa que abre na árvore; q = pergunta ligada à história.
+// {da onedia: Onedia} vira "da sua avó Onedia" quando ela é antepassada de quem lê, e "da Onedia" quando não é.
+// {o antoniovelho| o desta árvore} usa o texto depois da barra quando não é.
+const CONTADO = "fam";
 
 const HISTORIAS = [
   {
     titulo: "O primo que fundou um jornal", capa: "--g2", nivel: CONTADO, p: "alexandre", q: "q-jornal",
     texto: [
-      "Lucas Boquady era neto do Alexandre Bonfim e primo da sua avó Onedia. A família conta que ele e um sócio fundaram em 1928 o Rio Poti, o primeiro jornal de Crateús.",
+      "Lucas Boquady era neto do Alexandre Bonfim e primo {da onedia: Onedia}. A família conta que ele e um sócio fundaram em 1928 o Rio Poti, o primeiro jornal de Crateús.",
       "Em 1933 ele foi embora a cavalo, com a mulher e dois filhos. Estudou Direito em Goiás, foi promotor e morreu em Brasília, em 1981."
     ],
     confia: "Só uma página da família conta isso. Não achamos outra fonte sobre o jornal.",
@@ -21,7 +23,7 @@ const HISTORIAS = [
     titulo: "A história da família, escrita à mão", capa: "--g3", nivel: CONTADO, p: "antoniovelho", q: "q-cronica",
     texto: [
       "Em novembro de 1897, o pai do Lucas, Clementino Ferreira Barros, escreveu uma crônica sobre os antepassados. Ela volta uns 150 anos no tempo. Um parente descreveu uma cópia com cerca de dez folhas de papel almaço, já desbotada.",
-      "Clementino era genro do Alexandre. Com um cunhado e com Antonio Rodrigues Leitão, que deve ser o seu trisavô, comprou as terras do Riacho do Mato."
+      "Clementino era genro do Alexandre. Com um cunhado e com Antonio Rodrigues Leitão, que deve ser {o antoniovelho| o Antônio mais velho desta árvore}, comprou as terras do Riacho do Mato."
     ],
     confia: "Duas páginas de parentes falam da crônica. Ainda não lemos o texto dela.",
     fontes: [["Página sobre o Clementino", "https://boquady.blogspot.com/2009/11/o-avo-clementino-de-boquady.html"], ["Quem viu uma cópia", "http://juniorbonfim.blogspot.com/2010/12/ainda-sobre-o-livro-de-maria-olivia.html"]],
@@ -34,7 +36,7 @@ const HISTORIAS = [
     titulo: "Seis irmãos casados com seis primos", capa: "--g1", nivel: "prov", p: "rosaria", q: "q-livro",
     texto: [
       "Izabel casou com Alexandre Bonfim. Josefa, irmã dela, casou com Joaquim Bezerra. Seis filhos de um casal casaram com seis filhos do outro.",
-      "Sebastião e Rosária, os pais da sua avó Onedia, devem ser um desses seis casais. Em 1890 eles batizaram um filho, e os padrinhos foram o pai dele e a mãe dela. A história abre o livro Bonfim e Bezerra – No início uma só família, de 2010."
+      "Sebastião e Rosária, os pais {da onedia: Onedia}, devem ser um desses seis casais. Em 1890 eles batizaram um filho, e os padrinhos foram o pai dele e a mãe dela. A história abre o livro Bonfim e Bezerra – No início uma só família, de 2010."
     ],
     confia: "O livro conta, e um casamento de 1889 ajuda a provar: um filho de Josefa e uma filha de Izabel precisaram de licença da igreja por serem primos-irmãos. O casamento de Sebastião e Rosária ainda não apareceu.",
     fontes: [["Trecho do livro", "https://coisasquegosto.wordpress.com/2011/04/11/uma-patria-chamada-bezerra-bonfim/"], ["Casamento de 1889", FS3 + "33S7-9P9W-GS3" + FT], ["Batismo de 1890", FS3 + "33SQ-GP9P-9SJC" + FT]],
@@ -55,7 +57,7 @@ const HISTORIAS = [
   {
     titulo: "Choveu no aniversário da Missanta", capa: "--g2", nivel: CONTADO, p: "sebastiao", q: "q-missanta",
     texto: [
-      "Missanta era o apelido da Raimunda Rodrigues Bonfim (1920–2012). O marido dela, o Têtêro, era filho do Sebastião e deve ter sido irmão da sua avó Onedia. O casal morou na fazenda Mondubim, que o Sebastião fundou.",
+      "Missanta era o apelido da Raimunda Rodrigues Bonfim (1920–2012). O marido dela, o Têtêro, era filho do Sebastião e deve ter sido irmão {da onedia: Onedia}. O casal morou na fazenda Mondubim, que o Sebastião fundou.",
       "Uma filha dizia que só faltava um milagre para provar que a mãe era santa: chover na festa dos 90 anos, no calor de outubro. Choveu."
     ],
     confia: "Um neto dela contou a história num jornal de Crateús. Falta o documento que mostra Têtêro e Onedia como irmãos.",
@@ -67,8 +69,8 @@ const HISTORIAS = [
   {
     titulo: "A letra do Vicente", capa: "--g3", nivel: "doc", p: "vicente", q: "q-leitao",
     texto: [
-      "Em 1879, Vicente José Leitão assinou o próprio nome no inventário do sogro, em São Benedito. É a assinatura mais antiga de um Leitão da sua linha que encontramos. Muitos dos herdeiros não sabiam assinar.",
-      "Outro papel que vale ver é o batismo do seu bisavô Sebastião, de 4 de setembro de 1864."
+      "Em 1879, Vicente José Leitão assinou o próprio nome no inventário do sogro, em São Benedito. É a assinatura mais antiga de um Leitão desta árvore que encontramos. Muitos dos herdeiros não sabiam assinar.",
+      "Outro papel que vale ver é o batismo {do sebastiao: Sebastião}, de 4 de setembro de 1864."
     ],
     confia: "Lemos os dois documentos. Para ver as imagens é preciso entrar no FamilySearch, com uma conta gratuita.",
     fontes: [["Assinatura de 1879", FS3 + "3QHK-LQ98-XCN1" + FT], ["Batismo de 1864", FS3 + "33S7-9P9P-9353" + FT]],

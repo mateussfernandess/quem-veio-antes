@@ -2,35 +2,32 @@
 // Uso: const a = criarArvore({ aoAbrir(idPessoa) }); a.abrir(id), a.fechar(), a.flores(Set), a.verTudo(), a.zoom(f)
 const PARENTESCO = [
   ["você", "você"], ["pai", "mãe"], ["avô", "avó"], ["bisavô", "bisavó"], ["trisavô", "trisavó"],
-  ["tetravô", "tetravó"], ["pentavô", "pentavó"], ["hexavô", "hexavó"]
+  ["tetravô", "tetravó"], ["pentavô", "pentavó"], ["hexavô", "hexavó"], ["heptavô", "heptavó"], ["octavô", "octavó"], ["eneavô", "eneavó"]
 ];
 const parentesco = (id, d) => PESSOAS[id].s ? PARENTESCO[d][PESSOAS[id].s === "f" ? 1 : 0] : "em branco";
 
 // Cada lugar da árvore. Quem aparece duas vezes ocupa dois lugares; no segundo a família dele não se repete.
-const LUGARES = (() => {
-  const todos = [], vistos = new Set();
-  // primeiro passa por geração, para que a posição mais próxima seja a principal
-  const raiz = { id: "hideraldo", d: 0, filho: null, ramo: 0, ups: [] };
-  let fila = [raiz];
-  while (fila.length) {
+// tronco = quantas gerações sobem em linha reta, antes de o pai e a mãe abrirem os dois primeiros galhos.
+let LUGARES = [], TRONCO = 0;
+function plantar() {
+  const vistos = new Set(), raiz = { id: "voce", d: 0, filho: null, ramo: 0, ups: [] };
+  LUGARES = []; TRONCO = 0;
+  // passa por geração, para que a posição mais próxima seja a principal
+  for (let fila = [raiz]; fila.length;) {
     const prox = [];
     for (const l of fila) {
-      l.repetido = vistos.has(l.id); vistos.add(l.id); todos.push(l);
+      l.repetido = vistos.has(l.id); vistos.add(l.id); LUGARES.push(l);
       if (l.repetido) continue;
-      ["pai", "mae"].forEach((r, i) => {
-        const id = PESSOAS[l.id][r]; if (!id) return;
-        const n = { id, d: l.d + 1, filho: l, ramo: l.d === 1 ? (l.ramo === 1 ? 1 : 3) + i : l.d === 0 ? i + 1 : l.ramo, ups: [] };
-        if (l.d === 0) n.ramo = i === 0 ? 1 : 2; if (l.d === 1) n.ramo = (l.ramo === 1 ? 1 : 3) + i;
-        l.ups.push(n); prox.push(n);
-      });
+      for (const r of ["pai", "mae"]) { const id = PESSOAS[l.id][r]; if (!id) continue; const n = { id, d: l.d + 1, filho: l, lado: r === "pai" ? 0 : 1, ramo: 0, ups: [] }; l.ups.push(n); prox.push(n); }
     }
     fila = prox;
   }
-  return todos;
-})();
+  let l = raiz; while (l.ups.length === 1) { l = l.ups[0]; TRONCO++; }
+  for (const k of LUGARES) { k.a = Math.max(0, k.d - TRONCO); k.ramo = k.a === 0 ? 0 : k.a === 1 ? 1 + k.lado : k.a === 2 ? (k.filho.ramo === 1 ? 1 : 3) + k.lado : k.filho.ramo; }
+}
 const nivelDe = l => l.filho ? LIGACOES[l.filho.id].n : "doc";
 
-function criarArvore({ aoAbrir }) {
+function criarArvore({ aoAbrir, perto = true }) { // perto = false: quem entrou ainda não tem lugar na árvore, então não há parentesco a mostrar
   const cena = document.getElementById("cena"), tela = document.getElementById("tela"), nomes = document.getElementById("nomes");
   const nada = { abrir() {}, fechar() {}, flores() {}, verTudo() {}, zoom() {} };
   if (!window.THREE || !THREE.OrbitControls) return falhou();
@@ -44,14 +41,16 @@ function criarArvore({ aoAbrir }) {
   Object.assign(ctl, { enableDamping: !parado, dampingFactor: .08, minDistance: 5, maxDistance: 70, maxPolarAngle: 1.66, screenSpacePanning: true });
 
   // posições: a copa abre em volta do tronco, cada ramo com um setor do círculo
+  const SOBE = 2.7, topo = TRONCO * SOBE; // cada geração a mais no tronco levanta a copa
   const R = [0, 1.7, 3.4, 5.1, 6.7, 8.1, 9.2, 10], H = [0, 3.4, 5.7, 7.9, 10, 12, 13.8, 15.4];
   const peso = l => l.peso = l.ups.length ? l.ups.reduce((s, u) => s + peso(u), 0) : 1;
   const raiz = LUGARES[0]; peso(raiz);
+  let forquilha = raiz; while (forquilha.ups.length === 1) { forquilha.pos = new THREE.Vector3(Math.sin(forquilha.d * 2.2) * .25, forquilha.d * SOBE, 0); forquilha = forquilha.ups[0]; }
   (function por(l, a, b) {
-    const m = (a + b) / 2, sobe = (l.d > 2 ? Math.sin(m * 5) * .35 : 0);
-    l.pos = new THREE.Vector3(Math.cos(m) * R[l.d], H[l.d] + sobe, Math.sin(m) * R[l.d]);
+    const m = (a + b) / 2, sobe = (l.a > 2 ? Math.sin(m * 5) * .35 : 0);
+    l.pos = new THREE.Vector3(Math.cos(m) * R[l.a], topo + H[l.a] + sobe, Math.sin(m) * R[l.a]);
     let x = a; for (const u of l.ups) { const w = (b - a) * u.peso / l.peso; por(u, x, x + w); x += w; }
-  })(raiz, ...(() => { const s = Math.PI * (1 - raiz.ups[0].peso / raiz.peso); return [s, s + Math.PI * 2]; })()); // pai à esquerda, mãe à direita
+  })(forquilha, ...(() => { const s = forquilha.ups.length ? Math.PI * (1 - forquilha.ups[0].peso / forquilha.peso) : 0; return [s, s + Math.PI * 2]; })()); // pai à esquerda, mãe à direita
 
   // cores vêm do CSS e mudam com o tema
   const sonda = document.createElement("i"); sonda.style.display = "none"; document.body.append(sonda);
@@ -62,13 +61,13 @@ function criarArvore({ aoAbrir }) {
   // galho que afina na ponta
   function galho(p, q, r0, r1, material) {
     const c = new THREE.CubicBezierCurve3(p, new THREE.Vector3(p.x, p.y + (q.y - p.y) * .55, p.z), new THREE.Vector3(q.x * .92 + p.x * .08, q.y - (q.y - p.y) * .35, q.z * .92 + p.z * .08), q);
-    const n = 14, g = new THREE.TubeGeometry(c, n, 1, 7), v = g.attributes.position, a = new THREE.Vector3();
-    for (let i = 0; i <= n; i++) { const o = c.getPointAt(i / n), r = r0 + (r1 - r0) * (i / n); for (let j = 0; j <= 7; j++) { const k = i * 8 + j; a.fromBufferAttribute(v, k).sub(o).multiplyScalar(r).add(o); v.setXYZ(k, a.x, a.y, a.z); } }
+    const n = 14, m = 14, g = new THREE.TubeGeometry(c, n, 1, m), v = g.attributes.position, a = new THREE.Vector3();
+    for (let i = 0; i <= n; i++) { const o = c.getPointAt(i / n), r = r0 + (r1 - r0) * (i / n); for (let j = 0; j <= m; j++) { const k = i * (m + 1) + j; a.fromBufferAttribute(v, k).sub(o).multiplyScalar(r).add(o); v.setXYZ(k, a.x, a.y, a.z); } }
     mundo.add(new THREE.Mesh(g, material)); return c;
   }
   const folha = (() => { const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(.2, .22, 0, .62); s.quadraticCurveTo(-.2, .22, 0, 0); return new THREE.ShapeGeometry(s, 5); })();
   let semente = 7; const ac = () => (semente = (semente * 16807) % 2147483647) / 2147483647;
-  const QTD = { doc: 34, idx: 26, prov: 12, arv: 0, hip: 0, desc: 0 };
+  const QTD = { doc: 34, idx: 26, prov: 12, arv: 0, fam: 0, hip: 0, desc: 0 };
   function ramagem(l, curva) {
     const n = QTD[nivelDe(l)]; if (!n) return;
     const m = new THREE.InstancedMesh(folha, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), n), o = new THREE.Object3D();
@@ -102,12 +101,12 @@ function criarArvore({ aoAbrir }) {
   for (const l of LUGARES) {
     if (l.filho) {
       const n = nivelDe(l), seco = QTD[n] === 0, k = seco ? .62 : 1;
-      ramagem(l, galho(l.filho.pos, l.pos, esp(l.d - 1), Math.max(.03, esp(l.d) * k), liso("tronco")));
+      ramagem(l, galho(l.filho.pos, l.pos, esp(l.a ? l.a - 1 : 0) * (l.a ? 1 : 1.05), l.a ? Math.max(.03, esp(l.a) * k) : esp(0), liso("tronco")));
     }
-    const vivo = QTD[nivelDe(l)] > 0, r = l.d === 0 ? .5 : Math.max(vivo ? .3 : .22, esp(l.d) + (l.d < 3 ? .1 : 0));
+    const vivo = QTD[nivelDe(l)] > 0, r = l.d === 0 ? (TRONCO ? .8 : .5) : l.a === 0 ? .84 : Math.max(vivo ? .3 : .22, esp(l.a) + (l.a < 2 ? .16 : l.a < 3 ? .1 : 0));
     const g = new THREE.Group(); g.position.copy(l.pos);
     const contorno = new THREE.Mesh(bola, new THREE.MeshBasicMaterial({ side: THREE.BackSide })); contorno.scale.setScalar(r + .075); contorno.userData.cor = "tinta";
-    const fruto = new THREE.Mesh(bola, new THREE.MeshBasicMaterial()); fruto.scale.setScalar(r); fruto.userData.cor = vivo ? (l.d < 2 ? "g3" : "g" + l.ramo) : "papel";
+    const fruto = new THREE.Mesh(bola, new THREE.MeshBasicMaterial()); fruto.scale.setScalar(r); fruto.userData.cor = vivo ? (l.a < 2 ? "g3" : "g" + l.ramo) : "papel";
     const t = new THREE.Mesh(alvo, invis); t.userData.lugar = l;
     // flor
     const flor = new THREE.Group(); flor.visible = false;
@@ -127,8 +126,8 @@ function criarArvore({ aoAbrir }) {
   for (const l of LUGARES) {
     const b = document.createElement("button"); b.type = "button"; b.tabIndex = -1;
     b.append(PESSOAS[l.id].curto === "?" ? "Em branco" : PESSOAS[l.id].curto);
-    const s = document.createElement("small"); s.textContent = PESSOAS[l.id].s ? parentesco(l.id, l.d) + (l.repetido ? ", outra vez" : "") : PESSOAS[l.id].nome.toLowerCase().startsWith("pais") ? PESSOAS[l.id].nome.replace("Pais", "pais") : "";
-    if (l.d > 0) b.append(s);
+    const s = document.createElement("small"); s.textContent = PESSOAS[l.id].s ? (perto ? parentesco(l.id, l.d) : "") + (l.repetido ? ", outra vez" : "") : PESSOAS[l.id].nome.toLowerCase().startsWith("pais") ? PESSOAS[l.id].nome.replace("Pais", "pais") : "";
+    if (l.d > 0 && s.textContent) b.append(s);
     if (!QTD[nivelDe(l)] && l.d) b.className = "seco";
     b.addEventListener("click", () => aoAbrir(l.id, l)); nomes.append(b); l.b = b;
   }
@@ -138,7 +137,7 @@ function criarArvore({ aoAbrir }) {
   const v = new THREE.Vector3();
   function rotulos() {
     const caixas = [];
-    const ordem = LUGARES.map(l => { v.copy(l.pos).project(cam); const dist = cam.position.distanceTo(l.pos); return { l, x: (v.x + 1) / 2 * L, y: (1 - v.y) / 2 * A, z: v.z, dist, p: (l.id === aberto ? -100 : 0) + (l.d < 3 ? (l.d - 3) * 60 : 0) + dist + l.d * 1.6 }; }).sort((a, b) => a.p - b.p);
+    const ordem = LUGARES.map(l => { v.copy(l.pos).project(cam); const dist = cam.position.distanceTo(l.pos); return { l, x: (v.x + 1) / 2 * L, y: (1 - v.y) / 2 * A, z: v.z, dist, p: (l.id === aberto ? -100 : 0) + (l.d < TRONCO + 3 ? (l.d - TRONCO - 3) * 60 : 0) + dist + l.d * 1.6 }; }).sort((a, b) => a.p - b.p);
     for (const o of ordem) {
       const { l } = o, px = l.r * A / (o.dist * .73), fora = o.z > 1 || o.x < -20 || o.x > L + 20;
       let x, y, bate = true;
@@ -159,14 +158,14 @@ function criarArvore({ aoAbrir }) {
   }
   const estreito = () => matchMedia("(max-width:860px)").matches;
   function verTudo(ja) {
-    const t = new THREE.Vector3(0, 7.2, 0), dist = Math.max(27, (estreito() ? 10 : 12.2) / Math.tan(.349) / Math.max(.55, L / A));
-    const p = new THREE.Vector3(.35, .16, 1).normalize().multiplyScalar(Math.min(dist, 46)).add(t);
+    const t = new THREE.Vector3(0, 7.2 + topo * .5, 0), dist = Math.max(27 + topo * 1.35, (estreito() ? 10 : 12.2) / Math.tan(.349) / Math.max(.55, L / A));
+    const p = new THREE.Vector3(.35, .16, 1).normalize().multiplyScalar(Math.min(dist, 46 + topo)).add(t);
     if (ja) { ctl.target.copy(t); cam.position.copy(p); sujo = true; } else voar(t, p);
   }
   function abrir(id, lugar) {
     const l = lugar || LUGARES.find(x => x.id === id); if (!l) return;
     aberto = id; for (const x of LUGARES) x.b.classList.toggle("aberto", x.id === id);
-    const fora = new THREE.Vector3(l.pos.x, 0, l.pos.z); if (l.d < 3) fora.set(l.pos.x * .15, 0, 1); fora.normalize(); // os mais próximos são vistos de frente
+    const fora = new THREE.Vector3(l.pos.x, 0, l.pos.z); if (l.a < 3) fora.set(l.pos.x * .15, 0, 1); fora.normalize(); // os mais próximos são vistos de frente
     const t = l.pos.clone(); t.y += estreito() ? -1.7 : .4; voar( // no celular a ficha cobre a parte de baixo
       t, l.pos.clone().addScaledVector(fora, estreito() ? 12 : 10).add(new THREE.Vector3(0, 1.8, 0)));
   }

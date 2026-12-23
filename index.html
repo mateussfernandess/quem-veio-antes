@@ -3,17 +3,64 @@
 <head>
 <meta charset="utf-8">
 <title>Quem veio antes de você</title>
-<meta name="description" content="Árvore genealógica em 3D, no estilo da xilogravura de cordel. Dá para girar, aproximar e tocar em cada antepassado para ver o que se sabe, o nível de confiança de cada ligação e o documento que a comprova. Traz também histórias da família, com a fonte de cada uma. Quem visita responde perguntas e deixa lembranças, correções e pistas para a pesquisa da família.">
+<meta name="description" content="A árvore da família em 3D, de Crateús para cá. Diga o seu nome, o seu avô e a sua avó, e a árvore se monta a partir de você.">
+<meta property="og:title" content="Quem veio antes de você">
+<meta property="og:description" content="A árvore da nossa família, de Crateús para cá. Entre com o seu nome e conte o que você lembra.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://mateussfernandess.github.io/quem-veio-antes/">
+<meta property="og:image" content="https://mateussfernandess.github.io/quem-veio-antes/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Source+Sans+3:wght@400;700&display=swap">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=f39c6594">
 </head>
 <body>
 <header>
   <h1>Quem veio antes de você</h1>
-  <p>Hideraldo, você está na raiz desta árvore. Acima de você estão os seus pais, os seus avós e mais cinco gerações, quase todas do sertão de Crateús.</p>
+  <p id="saudacao">Diga quem você é, e a árvore da família se monta a partir de você.</p>
+  <button id="trocar" type="button" class="leve" hidden>Corrigir ou trocar de pessoa</button>
 </header>
+
+<section id="chegada" aria-label="Entrada" hidden>
+  <div class="desenho" aria-hidden="true">
+    <svg viewBox="0 0 600 560">
+      <circle cx="300" cy="232" r="196" fill="var(--sol)"/>
+      <path d="M0 496q300-62 600 0v64H0Z" fill="var(--chao)" stroke="var(--tinta)" stroke-width="5"/>
+      <g fill="none" stroke="var(--tronco)" stroke-linecap="round">
+        <path d="M300 490C296 420 304 372 300 318" stroke-width="42"/><path d="M262 494q28-8 32-46M338 494q-28-8-32-46" stroke-width="16"/>
+        <path d="M300 336C286 268 232 262 172 196M300 336C314 268 368 262 428 196" stroke-width="22"/>
+        <path d="M222 246Q176 252 108 212M194 220Q190 164 214 112M178 200Q140 170 128 118M378 246q46 6 114-34M406 220q4-56-20-108M422 200q38-30 50-82" stroke-width="9"/>
+      </g>
+      <g id="d-esq"><g class="folhas" fill="var(--g1)"></g></g><g id="d-dir"><g class="folhas" fill="var(--g2)"></g></g>
+      <g fill="var(--g1)" stroke="var(--tinta)" stroke-width="4"><path d="M80 500v-92a13 13 0 0 1 26 0v30h12v-20a11 11 0 0 1 22 0v42h-34v40ZM80 470H60v-34a10 10 0 0 0-20 0v54h40Z"/></g>
+      <g stroke="var(--tinta)" stroke-width="5"><path d="M452 440h92v60h-92Z" fill="var(--papel)"/><path d="M438 442l60-46 60 46Z" fill="var(--g3)"/><path d="M488 500v-34h20v34Z" fill="var(--tinta)"/></g>
+    </svg>
+    <span class="rotulo seco" id="r-avo">?</span><span class="rotulo seco" id="r-avoa">?</span><span class="rotulo seco" id="r-filho">?</span><span class="rotulo seco" id="r-voce">?</span>
+  </div>
+  <div class="ficha">
+    <div id="ja-entrou" class="bloco" hidden><strong>Já entrou por este aparelho</strong><div id="botoes-perfis" class="fila"></div></div>
+    <form id="entrada">
+      <div class="campo"><label for="nome">O seu nome</label><input id="nome" name="nome" maxlength="80" autocomplete="name" required></div>
+      <div class="campo"><label for="avo">O seu avô</label><small id="dica-avo">São dois. Escolha o que estiver na lista.</small><select id="avo" name="avo" required aria-describedby="dica-avo"></select></div>
+      <div class="campo" id="caixa-avo" hidden><label for="avo-nome">Nome dele</label><input id="avo-nome" maxlength="120" autocomplete="off"></div>
+      <div class="campo"><label for="avoa">A sua avó</label><select id="avoa" name="avoa" required></select></div>
+      <div class="campo" id="caixa-avoa" hidden><label for="avoa-nome">Nome dela</label><input id="avoa-nome" maxlength="120" autocomplete="off"></div>
+      <div class="campo" id="caixa-filho" hidden>
+        <fieldset class="tipos"><legend>Desses avós, você é filho ou filha de quem?</legend><div id="opcoes-filho" class="fila"></div></fieldset>
+        <div class="campo" id="caixa-filho-nome" hidden><label for="filho-nome">Nome do seu pai ou da sua mãe</label><input id="filho-nome" maxlength="120" autocomplete="off"></div>
+        <fieldset class="tipos" id="caixa-filhoE" hidden><legend id="legenda-filhoE"></legend><label><input type="radio" name="filhoE" value="pai">seu pai</label><label><input type="radio" name="filhoE" value="mãe">sua mãe</label></fieldset>
+      </div>
+      <button type="submit" class="forte">Entrar na árvore</button>
+      <p class="visto">O seu nome, os seus avós e o que você contar vão para a pesquisa da família. Quem lê é o Mateus, com a inteligência artificial que ajuda na busca. O que você escreve não aparece para os outros.</p>
+    </form>
+  </div>
+</section>
+
+<main id="site" hidden>
 
 <div class="palco">
   <section id="cena" aria-label="Árvore em 3D">
@@ -57,16 +104,19 @@
 <section id="respostas">
   <h2>O que você já contou</h2>
   <p id="situacao"></p>
-  <button id="copiar" type="button">Copiar respostas</button>
+  <button id="copiar" type="button" hidden>Copiar respostas</button>
   <textarea id="copia" readonly hidden aria-label="Texto das respostas para copiar"></textarea>
   <div id="lista-respostas"></div>
 </section>
+</main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="dados.js"></script>
-<script src="historias.js"></script>
-<script src="arvore3d.js"></script>
-<script src="app.js"></script>
+<script src="banco.js?v=cdcb5ff3"></script>
+<script src="dados.js?v=24d320c8"></script>
+<script src="historias.js?v=01afbfe0"></script>
+<script src="chegada.js?v=dc044ff9"></script>
+<script src="arvore3d.js?v=fd774b58"></script>
+<script src="app.js?v=5fb0493d"></script>
 </body>
 </html>

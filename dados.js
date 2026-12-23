@@ -1,6 +1,6 @@
-// Dados da árvore acima do Hideraldo.
+// Dados da árvore da família. Quem visita entra embaixo, pelo chegada.js.
 // A confiança em cada ligação entre pais e filhos está em LIGACOES, no fim do arquivo.
-// fatos = [texto, prova, link]; prova: img, idx, pub, arv
+// fatos = [texto, prova, link]; prova: img, idx, pub, arv, fam
 const FS1 = "https://www.familysearch.org/ark:/61903/1:1:";
 const FS3 = "https://www.familysearch.org/ark:/61903/3:1:";
 const FT = "?view=fullText&lang=pt";
@@ -8,8 +8,13 @@ const FT = "?view=fullText&lang=pt";
 const PESSOAS = {
   hideraldo: {
     nome: "Hideraldo Dwight Leitão", curto: "Hideraldo", s: "m", pai: "francisco", mae: "francisca",
-    fatos: [], falta: "A sua certidão de nascimento traz o nome dos seus pais e dos seus quatro avós. É o documento que prova os primeiros galhos desta árvore."
+    fatos: [], falta: "A certidão de nascimento traz o nome dos pais e dos quatro avós. É o documento que prova os primeiros galhos desta árvore."
   },
+  max: { nome: "Max", curto: "Max", pai: "francisco", mae: "francisca", fatos: [], falta: "A certidão de nascimento traz o nome dos pais e dos quatro avós. É o documento que prova os primeiros galhos desta árvore." },
+  tete: { nome: "Teté", curto: "Teté", pai: "francisco", mae: "francisca", fatos: [], falta: "A certidão de nascimento traz o nome dos pais e dos quatro avós. É o documento que prova os primeiros galhos desta árvore." },
+  marcia: { nome: "Marcia", curto: "Marcia", pai: "francisco", mae: "francisca", fatos: [], falta: "A certidão de nascimento traz o nome dos pais e dos quatro avós. É o documento que prova os primeiros galhos desta árvore." },
+  magda: { nome: "Magda", curto: "Magda", pai: "francisco", mae: "francisca", fatos: [], falta: "A certidão de nascimento traz o nome dos pais e dos quatro avós. É o documento que prova os primeiros galhos desta árvore." },
+  chico: { nome: "Chico", curto: "Chico", pai: "francisco", mae: "francisca", fatos: [], falta: "A certidão de nascimento traz o nome dos pais e dos quatro avós. É o documento que prova os primeiros galhos desta árvore." },
 
   // pais
   francisco: {
@@ -22,7 +27,10 @@ const PESSOAS = {
   },
   francisca: {
     nome: "Francisca Artemy de Melo Leitão", curto: "Francisca Artemy", s: "f", pai: "raimundo", mae: "raimunda",
-    fatos: [["Não pesquisamos documentos de pessoas vivas.", ""]],
+    fatos: [
+      ["Teve seis filhos: Hideraldo, Max, Teté, Marcia, Magda e Chico.", "fam"],
+      ["Não pesquisamos documentos de pessoas vivas.", ""]
+    ],
     falta: "O que ela lembra dos pais e dos avós vale muito: o lado dela é o que tem mais nomes em branco."
   },
 
@@ -136,7 +144,7 @@ const PESSOAS = {
     nome: "Anna Izabel Moreira do Bonfim", curto: "Anna Izabel", datas: "cerca de 1862 a 1949", s: "f", pai: "alexandre", mae: "izabel",
     fatos: [
       ["Foi sepultada em Crateús em 11/3/1949, com 86 anos. Era viúva e deixou nove filhos.", "img", FS3 + "33S7-9P9H-9NFP" + FT],
-      ["Era irmã do Sebastião, pai da Onedia. Por isso os seus avós eram parentes.", "idx", FS1 + "6V4G-1Q9K"]
+      ["Era irmã do Sebastião, pai da Onedia. Por isso o Antônio e a Onedia eram parentes.", "idx", FS1 + "6V4G-1Q9K"]
     ],
     falta: "Falta o batismo. A árvore diz que nasceu em 29/9/1863, mas o Sebastião nasceu só oito meses depois. Quem nasceu antes de 1949 pode ter conhecido a Anna Izabel."
   },
@@ -153,7 +161,7 @@ const PESSOAS = {
   alexandre: {
     nome: "Alexandre Ferreira do Bonfim", curto: "Alexandre Bonfim", datas: "cerca de 1821 a 1894", s: "m", pai: "filippe", mae: "florencia",
     fatos: [
-      ["Ele aparece duas vezes na sua árvore: era pai do Sebastião e da Anna Izabel.", "idx", FS1 + "6YG8-G77N"],
+      ["Era pai do Sebastião e da Anna Izabel. Por isso o nome dele pode aparecer duas vezes na árvore.", "idx", FS1 + "6YG8-G77N"],
       ["Em 1848, ainda solteiro, já assinava Bomfim, como testemunha de um casamento em Crateús.", "img", FS3 + "33S7-9P9W-C6Z" + FT],
       ["Viúvo da Izabel, casou de novo em 25/4/1876, com Rosa Maria da Conceição. O termo diz que ele era natural de Crateús.", "img", FS3 + "33S7-9P9W-GCV" + FT],
       ["Morreu em Crateús, em outubro de 1894, com 73 anos.", "img", FS3 + "33SQ-GP9C-SNJ" + FT],
@@ -269,7 +277,7 @@ const PESSOAS = {
   // pentavós
   josecostaleitao: {
     nome: "José da Costa Leitão", curto: "José da Costa Leitão", s: "m",
-    fatos: [["Batizou um filho chamado Vicente em 2/2/1834, na mesma freguesia onde o seu Vicente batizou os filhos.", "img", FS3 + "33S7-9P9H-9Z1M" + FT]],
+    fatos: [["Batizou um filho chamado Vicente em 2/2/1834, na mesma freguesia onde o nosso Vicente batizou os filhos.", "img", FS3 + "33S7-9P9H-9Z1M" + FT]],
     falta: "É só um palpite. O nosso Vicente nunca aparece com o sobrenome da Costa."
   },
   isabelgoncalves: {
@@ -304,16 +312,17 @@ const PESSOAS = {
 };
 
 const PERGUNTAS = [
-  { id: "q-certidao-sua", p: "hideraldo", q: "Você tem a sua certidão de nascimento?", porque: "Ela traz os nomes dos seus pais e dos quatro avós, e prova os primeiros galhos de uma vez." },
-  { id: "q-pai", p: "francisco", q: "Em que cartório o seu pai foi registrado, e em que dia ele nasceu?", porque: "Não há nada dele na internet. Com o cartório e a data, dá para pedir a certidão." },
-  { id: "q-mae", p: "francisca", q: "A sua mãe lembra o nome dos avós dela, dos dois lados?", porque: "No lado dela, três casais ainda estão em branco." },
+  { id: "q-certidao-sua", p: "voce", q: "Você tem a sua certidão de nascimento?", porque: "Ela traz os nomes dos seus pais e dos quatro avós, e prova os primeiros galhos de uma vez." },
+  { id: "q-primos", p: "voce", q: "Quem são os seus irmãos e primos deste lado da família?", porque: "Com os nomes, a árvore abre lugar para todos. Diga também de quem cada um é filho." },
+  { id: "q-pai", p: "francisco", q: "Em que cartório o Francisco José foi registrado, e em que dia ele nasceu?", porque: "Não há nada dele na internet. Com o cartório e a data, dá para pedir a certidão." },
+  { id: "q-mae", p: "francisca", q: "A Artemy lembra o nome dos avós dela, dos dois lados?", porque: "No lado dela, três casais ainda estão em branco." },
   { id: "q-avos-paternos", p: "antonio1917", q: "Onde o Antônio e a Onedia morreram, e onde estão enterrados?", porque: "O lugar diz em que cartório está a certidão de óbito, que nomeia os filhos." },
   { id: "q-avos-maternos", p: "raimundo", q: "Quando e onde morreram o Raimundo e a Raimunda?", porque: "Só temos o casamento deles, de 1933." },
   { id: "q-livro", p: "alexandre", q: "Alguém da família tem o livro Bonfim e Bezerra, de 2010?", porque: "São 496 páginas sobre os descendentes do Alexandre, e não está na internet. A autora é Maria Olívia Beserra Macedo." },
   { id: "q-cronica", p: "mariamagdalena", q: "Alguém guarda uma cópia da crônica do Clementino, de 1897?", porque: "Clementino Ferreira Barros era genro do Alexandre e escreveu sobre os antepassados. O filho dele, Lucas Boquady, morava em Brasília." },
   { id: "q-leitao", p: "vicente", q: "O que se contava sobre a origem dos Leitão?", porque: "O mais antigo com documento é o Vicente. Um lugar, um apelido ou o sobrenome “da Costa” já mudaria a busca." },
-  { id: "q-parentes", p: "hideraldo", q: "Que parentes mais velhos ainda podem contar histórias?", porque: "Diga o nome e de que lado são. Uma conversa pode valer mais que um arquivo." },
-  { id: "q-fotos", p: "hideraldo", q: "Existe foto antiga, santinho de missa ou carta guardada?", porque: "Santinho de falecimento quase sempre traz as datas certas." }
+  { id: "q-parentes", p: "voce", q: "Que parentes mais velhos ainda podem contar histórias?", porque: "Diga o nome e de que lado são. Uma conversa pode valer mais que um arquivo." },
+  { id: "q-fotos", p: "voce", q: "Existe foto antiga, santinho de missa ou carta guardada?", porque: "Santinho de falecimento quase sempre traz as datas certas." }
 ];
 
 // Níveis de confiança, do mais forte ao mais fraco. força = quantas das 5 barras acendem.
@@ -322,6 +331,7 @@ const NIVEIS = {
   idx:  { nome: "Confirmado pelo índice", forca: 4, diz: "O registro existe e diz isso, mas só lemos o resumo indexado. Falta ver a imagem." },
   prov: { nome: "Provável",               forca: 3, diz: "Os indícios apontam para isso, mas nenhum documento diz com todas as letras." },
   arv:  { nome: "Só na árvore",           forca: 2, diz: "Alguém escreveu isso na árvore do FamilySearch. Não achamos documento." },
+  fam:  { nome: "Contado pela família",   forca: 2, diz: "Alguém da família contou. Falta o documento." },
   hip:  { nome: "Hipótese",               forca: 1, diz: "É um palpite da pesquisa. Pode estar errado." },
   desc: { nome: "Desconhecido",           forca: 0, diz: "Ainda não há nome." }
 };
@@ -329,7 +339,12 @@ const NIVEIS = {
 // O que prova quem são os pais de cada pessoa. Chave = filho ou filha.
 // doc = o documento; diz = o que ele comprova; url; ressalva = o que ainda falta ou enfraquece.
 const LIGACOES = {
-  hideraldo:   { n: "arv", diz: "Nenhum documento reunido ainda.", ressalva: "A sua certidão de nascimento resolve esta ligação." },
+  hideraldo:   { n: "arv", diz: "Nenhum documento reunido ainda.", ressalva: "A certidão de nascimento resolve esta ligação." },
+  max: { n: "fam", diz: "Nenhum documento reunido ainda.", ressalva: "A certidão de nascimento resolve esta ligação." },
+  tete: { n: "fam", diz: "Nenhum documento reunido ainda.", ressalva: "A certidão de nascimento resolve esta ligação." },
+  marcia: { n: "fam", diz: "Nenhum documento reunido ainda.", ressalva: "A certidão de nascimento resolve esta ligação." },
+  magda: { n: "fam", diz: "Nenhum documento reunido ainda.", ressalva: "A certidão de nascimento resolve esta ligação." },
+  chico: { n: "fam", diz: "Nenhum documento reunido ainda.", ressalva: "A certidão de nascimento resolve esta ligação." },
   francisco:   { n: "arv", diz: "Nenhum documento reunido ainda.", ressalva: "Falta a certidão de nascimento ou de óbito do Francisco José." },
   francisca:   { n: "arv", diz: "Nenhum documento reunido ainda.", ressalva: "A certidão de nascimento da Francisca Artemy resolve esta ligação." },
   antonio1917: { n: "idx", doc: "Batismo do Antônio, Crateús, 1917", url: FS1 + "6FDN-5BM1", diz: "Nomeia o pai, Antonio Rodrigues do Bonfim Leitão, e a mãe, Maria Rodrigues Leitão." },
@@ -358,4 +373,15 @@ const LIGACOES = {
 };
 
 // Como cada fato foi visto
-const VISTO = { img: "Documento lido", idx: "Lido no índice", pub: "Livro ou site", arv: "Só na árvore" };
+const VISTO = { img: "Documento lido", idx: "Lido no índice", pub: "Livro ou site", arv: "Só na árvore", fam: "Contado pela família" };
+
+// Casais que podem ser os avós de quem entra, do mais novo ao mais antigo. filhos = quem deles está na árvore.
+const CASAIS = [
+  { avo: "francisco", avoa: "francisca", filhos: ["hideraldo", "max", "tete", "marcia", "magda", "chico"] },
+  { avo: "antonio1917", avoa: "onedia", filhos: ["francisco"] },
+  { avo: "raimundo", avoa: "raimunda", filhos: ["francisca"] },
+  { avo: "antonio1883", avoa: "mariarodrigues", filhos: ["antonio1917"] },
+  { avo: "sebastiao", avoa: "rosaria", filhos: ["onedia"] },
+  { avo: "manoel", avoa: "mariapereira", filhos: ["raimundo"] },
+  { avo: "joserodrigues", avoa: "raimundanonata", filhos: ["raimunda"] }
+];
