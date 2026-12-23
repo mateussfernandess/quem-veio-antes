@@ -68,6 +68,9 @@ function iniciar(perfil) {
       el("button", { type: "button", id: "fechar", textContent: "Fechar", onclick: fechar }));
     const partes = [topo];
     if (x.fatos.length) partes.push(el("div", { className: "bloco" }, el("h4", { textContent: "O que sabemos" }), el("ul", {}, ...x.fatos.map(([t, k, u]) => { const li = el("li", {}, t + " "); if (k) { const s = el("span", {}, VISTO[k]); if (u) s.append(": ", link(u, "ver a fonte")); li.append(s); } return li; }))));
+    for (const i of x.imagens || []) partes.push(el("figure", { className: "documento" },
+      el("a", { href: i.src, target: "_blank", rel: "noopener", ariaLabel: `Abrir em tamanho grande: ${i.titulo}` }, el("img", { src: i.src, alt: i.descreve, width: i.largura, height: i.altura, loading: "lazy" })),
+      el("figcaption", {}, el("strong", { textContent: i.titulo }), el("span", { textContent: i.legenda + " Toque para ampliar." }))));
     if (x.falta) partes.push(el("p", { className: "falta", textContent: x.falta }));
     for (const f of filhos) partes.push(provaDe(f, f === "voce" ? `É ${x.s === "f" ? "sua mãe" : "seu pai"}?` : x.s ? `É ${x.s === "f" ? "mãe" : "pai"} de ${PESSOAS[f].curto}?` : "O que já procuramos"));
     if (x.pai && LIGACOES[id].n !== "desc") {

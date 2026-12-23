@@ -54,11 +54,15 @@ const PESSOAS = {
     falta: "Falta a data certa da morte e o cartório onde foi registrada."
   },
   raimundo: {
-    nome: "Raimundo Batista de Melo", curto: "Raimundo de Melo", datas: "nascido por volta de 1889", s: "m", pai: "manoel", mae: "mariapereira",
+    nome: "Raimundo Batista de Melo", curto: "Raimundo de Melo", datas: "nascido em 1904", s: "m", pai: "manoel", mae: "mariapereira",
     fatos: [
-      ["Casou no civil com Raimunda em 23/11/1933. O registro dá 44 anos a ele e nomeia os pais.", "idx", FS1 + "X9YW-8HQJ"]
+      ["Nasceu em Crateús, em 8/1/1904. Era agricultor, sabia escrever e tinha 1,75 m. Está no certificado de reservista dele, de 1941.", "cop"],
+      ["Casou no civil com Raimunda em 23/11/1933. O índice dá 44 anos a ele, mas pelo certificado eram 29.", "idx", FS1 + "X9YW-8HQJ"]
     ],
-    falta: "Não sabemos quando nem onde ele morreu."
+    // regra da família: só entra imagem de documento de quem já morreu
+    imagens: [{ src: "raimundo-reservista-1941.webp", largura: 1086, altura: 1448, titulo: "Certificado de reservista, 1941", legenda: "Cópia restaurada, enviada pela família. Falta ver o papel original.",
+      descreve: "Certificado de reservista de 3ª categoria do Ministério da Guerra em nome de Raimundo Batista de Melo, com foto dele de farda, filiação, data de nascimento e assinatura do chefe da 25ª C.R." }],
+    falta: "O certificado cita Fortaleza, em 1941. Não sabemos se ele morou lá, nem quando e onde morreu."
   },
   raimunda: {
     nome: "Raimunda Rodrigues da Silva", curto: "Raimunda", datas: "nascida por volta de 1903", s: "f", pai: "joserodrigues", mae: "raimundanonata",
@@ -317,7 +321,7 @@ const PERGUNTAS = [
   { id: "q-pai", p: "francisco", q: "Em que cartório o Francisco José foi registrado, e em que dia ele nasceu?", porque: "Não há nada dele na internet. Com o cartório e a data, dá para pedir a certidão." },
   { id: "q-mae", p: "francisca", q: "A Artemy lembra o nome dos avós dela, dos dois lados?", porque: "No lado dela, três casais ainda estão em branco." },
   { id: "q-avos-paternos", p: "antonio1917", q: "Onde o Antônio e a Onedia morreram, e onde estão enterrados?", porque: "O lugar diz em que cartório está a certidão de óbito, que nomeia os filhos." },
-  { id: "q-avos-maternos", p: "raimundo", q: "Quando e onde morreram o Raimundo e a Raimunda?", porque: "Só temos o casamento deles, de 1933." },
+  { id: "q-avos-maternos", p: "raimundo", q: "Quando e onde morreram o Raimundo e a Raimunda?", porque: "Temos o casamento, de 1933, e o certificado de reservista dele, que cita Fortaleza em 1941." },
   { id: "q-livro", p: "alexandre", q: "Alguém da família tem o livro Bonfim e Bezerra, de 2010?", porque: "São 496 páginas sobre os descendentes do Alexandre, e não está na internet. A autora é Maria Olívia Beserra Macedo." },
   { id: "q-cronica", p: "mariamagdalena", q: "Alguém guarda uma cópia da crônica do Clementino, de 1897?", porque: "Clementino Ferreira Barros era genro do Alexandre e escreveu sobre os antepassados. O filho dele, Lucas Boquady, morava em Brasília." },
   { id: "q-leitao", p: "vicente", q: "O que se contava sobre a origem dos Leitão?", porque: "O mais antigo com documento é o Vicente. Um lugar, um apelido ou o sobrenome “da Costa” já mudaria a busca." },
@@ -349,7 +353,7 @@ const LIGACOES = {
   francisca:   { n: "arv", diz: "Nenhum documento reunido ainda.", ressalva: "A certidão de nascimento da Francisca Artemy resolve esta ligação." },
   antonio1917: { n: "idx", doc: "Batismo do Antônio, Crateús, 1917", url: FS1 + "6FDN-5BM1", diz: "Nomeia o pai, Antonio Rodrigues do Bonfim Leitão, e a mãe, Maria Rodrigues Leitão." },
   onedia:      { n: "doc", doc: "Casamento de Antônio e Onedia, Crateús, 1936", url: FS3 + "33SQ-GP9W-N3M" + FT, diz: "Nomeia os pais da noiva, Sebastião Moreira Bomfim e Rosária Bezerra Bonfim." },
-  raimundo:    { n: "idx", doc: "Casamento civil de Raimundo e Raimunda, Crateús, 1933", url: FS1 + "X9YW-8HQJ", diz: "Nomeia os pais do noivo, Manoel Batista de Paiva e Maria Pereira de Melo." },
+  raimundo:    { n: "idx", doc: "Casamento civil de Raimundo e Raimunda, Crateús, 1933", url: FS1 + "X9YW-8HQJ", diz: "Nomeia os pais do noivo, Manoel Batista de Paiva e Maria Pereira de Melo. O certificado de reservista dele, de 1941, também dá Manoel Batista e Maria Pereira.", ressalva: "O último sobrenome do pai muda de um papel para outro: Vieira, de Paiva, de Melo. Do certificado, só vimos uma cópia restaurada." },
   raimunda:    { n: "idx", doc: "Casamento civil de Raimundo e Raimunda, Crateús, 1933", url: FS1 + "X9YW-8HQJ", diz: "Nomeia os pais da noiva, José Rodrigues da Silva e Raimunda Nonata de Souza." },
   antonio1883: { n: "doc", doc: "Batismo do Antônio, Crateús, 25/3/1883", url: FS3 + "33S7-9P9P-992F" + FT, diz: "Diz que é filho legítimo de Antonio Rodrigues da Silva e Anna Isabel Moreira do Bomfim. O óbito dele, de 1963, repete os pais." },
   mariarodrigues: { n: "prov", doc: "Nascimento de um filho dela, Crateús, 1915", url: FS1 + "6V4N-CK45", diz: "Cita juntos ela, o marido, os sogros e o casal Raymundo Rodrigues da Costa e Maria da Assumpção.", ressalva: "O índice embaralha quem é avô de quem. Falta ver a imagem. O casamento dela, de 1908, não nomeia os pais." },
@@ -373,7 +377,7 @@ const LIGACOES = {
 };
 
 // Como cada fato foi visto
-const VISTO = { img: "Documento lido", idx: "Lido no índice", pub: "Livro ou site", arv: "Só na árvore", fam: "Contado pela família" };
+const VISTO = { img: "Documento lido", idx: "Lido no índice", pub: "Livro ou site", arv: "Só na árvore", fam: "Contado pela família", cop: "Cópia guardada pela família" };
 
 // Casais que podem ser os avós de quem entra, do mais novo ao mais antigo. filhos = quem deles está na árvore.
 const CASAIS = [
