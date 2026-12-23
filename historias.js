@@ -95,7 +95,7 @@ const HISTORIAS = [
   {
     titulo: "Choveu no aniversário da Missanta", capa: "--g2", nivel: CONTADO, p: "sebastiao", q: "q-missanta",
     texto: [
-      "Missanta era o apelido da Raimunda Rodrigues Bonfim (1920–2012). O marido dela, o Têtêro, era filho do Sebastião e deve ter sido irmão {da onedia: Onedia}. O casal morou na fazenda Mondubim, que o Sebastião fundou.",
+      "Missanta era o apelido da Raimunda Rodrigues Bonfim (1920–2012). O marido dela, o Têtêro, era filho do Sebastião e deve ter sido irmão {da onedia: Onedia}. O casal morou na fazenda Mondubim, que o Sebastião fundou. Um neto {da onedia: Onedia} lembra que era a última fazenda antes da do avô dele, o Antônio Leitão.",
       "Uma filha dizia que só faltava um milagre para provar que a mãe era santa: chover na festa dos 90 anos, no calor de outubro. Choveu."
     ],
     confia: "Um neto dela contou a história num jornal de Crateús. Falta o documento que mostra Têtêro e Onedia como irmãos.",

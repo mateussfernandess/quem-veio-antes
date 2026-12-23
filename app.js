@@ -215,7 +215,7 @@ function iniciar(perfil) {
   }));
 
   // ---------- perguntas e lista
-  $("lista-perguntas").replaceChildren(...PERGUNTAS.filter(q => !q.soHistoria && naArvore(q.p)).map(q => { const li = el("li", {}, el("strong", { textContent: q.q }), el("p", { textContent: q.porque }), el("button", { type: "button", id: "botao-" + q.id, className: "responder", textContent: "Responder", onclick: () => abrir(q.p, { q: q.id, foco: true }) })); li.dataset.q = q.id; return li; }));
+  $("lista-perguntas").replaceChildren(...PERGUNTAS.filter(q => !q.soHistoria && !q.fechada && naArvore(q.p)).map(q => { const li = el("li", {}, el("strong", { textContent: q.q }), el("p", { textContent: q.porque }), el("button", { type: "button", id: "botao-" + q.id, className: "responder", textContent: "Responder", onclick: () => abrir(q.p, { q: q.id, foco: true }) })); li.dataset.q = q.id; return li; }));
   const GER = ["", "Pais", "Avós", "Bisavós", "Trisavós", "Tetravós", "Pentavós", "Hexavós", "Heptavós", "Octavós", "Eneavós"], limpo = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   function pintarPessoas() {
     const b = limpo($("busca").value.trim()), nv = $("nivel").value, blocos = [];

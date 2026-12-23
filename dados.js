@@ -18,12 +18,12 @@ const PESSOAS = {
 
   // pais
   francisco: {
-    nome: "Francisco José Bonfim Leitão", curto: "Francisco José", datas: "cerca de 1937 a 2006", s: "m", pai: "antonio1917", mae: "onedia",
+    nome: "Francisco José Bonfim Leitão", curto: "Francisco José", datas: "1937 a 2006", s: "m", pai: "antonio1917", mae: "onedia",
     fatos: [
-      ["Nasceu em Crateús, por volta de 1937.", "arv"],
+      ["Nasceu em 22/3/1937 e foi registrado no cartório de Crateús.", "fam"],
       ["Morreu em Brasília, em 30/11/2006, e está no cemitério Campo da Esperança.", "arv"]
     ],
-    falta: "Nenhum documento dele apareceu na internet. A certidão de óbito ou a de nascimento prova quem eram os pais dele."
+    falta: "Falta ver a certidão de nascimento ou a de óbito. Qualquer uma delas prova quem eram os pais dele."
   },
   francisca: {
     nome: "Francisca Artemy de Melo Leitão", curto: "Francisca Artemy", s: "f", pai: "raimundo", mae: "raimunda",
@@ -40,7 +40,8 @@ const PESSOAS = {
     fatos: [
       ["Nasceu em 6/6/1917 e foi batizado em Crateús.", "idx", FS1 + "6FDN-5BM1"],
       ["Casou com Onedia em Crateús, em 1936. Precisaram de licença da igreja porque eram parentes.", "img", FS3 + "33SQ-GP9W-N3M" + FT],
-      ["Morreu em Crateús, em 17/5/2011.", "arv"]
+      ["Morreu em Crateús.", "fam"],
+      ["A árvore diz que ele morreu em 17/5/2011.", "arv"]
     ],
     falta: "Falta o documento que diz que ele é pai do Francisco José. Também não achamos o registro da morte dele."
   },
@@ -49,9 +50,10 @@ const PESSOAS = {
     fatos: [
       ["Tinha 22 anos quando casou, em 1936. O termo diz que era filha de Sebastião e Rosária.", "img", FS3 + "33SQ-GP9W-N3M" + FT],
       ["Nasceu em 1/5/1914, no Curral Velho.", "arv"],
-      ["Morreu em 1993. A árvore traz duas datas, 5/1 e 1/5.", "arv"]
+      ["Morreu em Brasília.", "fam"],
+      ["A árvore diz que ela morreu em 1993, mas traz duas datas, 5/1 e 1/5.", "arv"]
     ],
-    falta: "Falta a data certa da morte e o cartório onde foi registrada."
+    falta: "Falta a data certa da morte. A certidão de óbito deve estar num cartório de Brasília."
   },
   raimundo: {
     nome: "Raimundo Batista de Melo", curto: "Raimundo de Melo", datas: "nascido em 1904", s: "m", pai: "manoel", mae: "mariapereira",
@@ -315,12 +317,15 @@ const PESSOAS = {
   pais_josefasenna: { nome: "Pais de Josefa de Senna Vieira", curto: "?", fatos: [], falta: "Ninguém descobriu ainda. João e Josefa eram primos, então as duas famílias se encontram aqui." }
 };
 
+// fechada = a família já respondeu; sai da lista, mas a resposta guardada continua ligada a ela
 const PERGUNTAS = [
   { id: "q-certidao-sua", p: "voce", q: "Você tem a sua certidão de nascimento?", porque: "Ela traz os nomes dos seus pais e dos quatro avós, e prova os primeiros galhos de uma vez." },
   { id: "q-primos", p: "voce", q: "Quem são os seus irmãos e primos deste lado da família?", porque: "Com os nomes, a árvore abre lugar para todos. Diga também de quem cada um é filho." },
-  { id: "q-pai", p: "francisco", q: "Em que cartório o Francisco José foi registrado, e em que dia ele nasceu?", porque: "Não há nada dele na internet. Com o cartório e a data, dá para pedir a certidão." },
+  { id: "q-pai", p: "francisco", fechada: true, q: "Em que cartório o Francisco José foi registrado, e em que dia ele nasceu?", porque: "Não há nada dele na internet. Com o cartório e a data, dá para pedir a certidão." },
+  { id: "q-certidao-francisco", p: "francisco", q: "Quem tem a certidão de nascimento ou de óbito do Francisco José? Dá para mandar uma foto ao Mateus?", porque: "Já sabemos que ele nasceu em 22/3/1937 e foi registrado em Crateús. A certidão traz o nome dos pais e prova a ligação com o Antônio e a Onedia." },
+  { id: "q-cemiterios", p: "onedia", q: "Em que cemitério está a Onedia, em Brasília? E o Antônio, em Crateús?", porque: "O cemitério costuma ter a data certa do enterro. No caso da Onedia, a árvore traz duas datas." },
   { id: "q-mae", p: "francisca", q: "A Artemy lembra o nome dos avós dela, dos dois lados?", porque: "No lado dela, três casais ainda estão em branco." },
-  { id: "q-avos-paternos", p: "antonio1917", q: "Onde o Antônio e a Onedia morreram, e onde estão enterrados?", porque: "O lugar diz em que cartório está a certidão de óbito, que nomeia os filhos." },
+  { id: "q-avos-paternos", p: "antonio1917", fechada: true, q: "Onde o Antônio e a Onedia morreram, e onde estão enterrados?", porque: "O lugar diz em que cartório está a certidão de óbito, que nomeia os filhos." },
   { id: "q-avos-maternos", p: "raimundo", q: "Quando e onde morreram o Raimundo e a Raimunda?", porque: "Temos o casamento, de 1933, e o certificado de reservista dele, que cita Fortaleza em 1941." },
   { id: "q-livro", p: "alexandre", q: "Alguém da família tem o livro Bonfim e Bezerra, de 2010?", porque: "São 496 páginas sobre os descendentes do Alexandre, e não está na internet. A autora é Maria Olívia Beserra Macedo." },
   { id: "q-cronica", p: "mariamagdalena", q: "Alguém guarda uma cópia da crônica do Clementino, de 1897?", porque: "Clementino Ferreira Barros era genro do Alexandre e escreveu sobre os antepassados. O filho dele, Lucas Boquady, morava em Brasília." },
@@ -349,7 +354,7 @@ const LIGACOES = {
   marcia: { n: "fam", diz: "Nenhum documento reunido ainda.", ressalva: "A certidão de nascimento resolve esta ligação." },
   magda: { n: "fam", diz: "Nenhum documento reunido ainda.", ressalva: "A certidão de nascimento resolve esta ligação." },
   chico: { n: "fam", diz: "Nenhum documento reunido ainda.", ressalva: "A certidão de nascimento resolve esta ligação." },
-  francisco:   { n: "arv", diz: "Nenhum documento reunido ainda.", ressalva: "Falta a certidão de nascimento ou de óbito do Francisco José." },
+  francisco:   { n: "arv", diz: "Nenhum documento reunido ainda.", ressalva: "A família conta que ele foi registrado no cartório de Crateús, em 1937. Falta ver a certidão." },
   francisca:   { n: "arv", diz: "Nenhum documento reunido ainda.", ressalva: "A certidão de nascimento da Francisca Artemy resolve esta ligação." },
   antonio1917: { n: "idx", doc: "Batismo do Antônio, Crateús, 1917", url: FS1 + "6FDN-5BM1", diz: "Nomeia o pai, Antonio Rodrigues do Bonfim Leitão, e a mãe, Maria Rodrigues Leitão." },
   onedia:      { n: "doc", doc: "Casamento de Antônio e Onedia, Crateús, 1936", url: FS3 + "33SQ-GP9W-N3M" + FT, diz: "Nomeia os pais da noiva, Sebastião Moreira Bomfim e Rosária Bezerra Bonfim." },
